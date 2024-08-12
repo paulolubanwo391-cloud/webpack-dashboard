@@ -15,8 +15,8 @@
     "check": "run-s format-check lint test check-ts",
     "check-ci": "run-s format-check lint test-cov check-ts",
     "check-ts": "tsc plugin/index.d.ts examples/config/webpack.config.ts --noEmit",
-    "dev": "cross-env EXAMPLE=duplicates-esm node bin/webpack-dashboard.js -- webpack-cli --config examples/config/webpack.config.js --watch",
-    "dev-ts": "cross-env EXAMPLE=duplicates-esm node bin/webpack-dashboard.js -- webpack-cli --config examples/config/webpack.config.ts --watch",
+    "dev": "node init && cross-env EXAMPLE=duplicates-esm node bin/webpack-dashboard.js -- webpack-cli --config examples/config/webpack.config.js --watch",
+    "dev-ts": "node init && cross-env EXAMPLE=duplicates-esm node bin/webpack-dashboard.js -- webpack-cli --config examples/config/webpack.config.ts --watch",
     "format": "prettier --write \"./{bin,examples,plugin,test,utils}/**/*.js\"",
     "format-check": "prettier --list-different \"./{bin,examples,plugin,test,utils}/**/*.js\""
   },
@@ -53,9 +53,10 @@
   },
   "devDependencies": {
     "@svitejs/changesets-changelog-github-compact": "^0.1.1",
+    "@types/node": "^22.1.0",
     "babel-eslint": "^10.1.0",
     "chai": "^4.3.4",
-    "codecov": "^3.8.2",
+    "codecov": "^3.8.3",
     "cross-env": "^7.0.3",
     "eslint": "^7.30.0",
     "eslint-config-formidable": "^4.0.0",
